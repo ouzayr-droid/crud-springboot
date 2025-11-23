@@ -5,7 +5,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
-import java.util.ResponseEntity;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 
 @RestController
 @RequestMapping("/api/persons")
@@ -21,6 +22,6 @@ public class PersonController {
     @GetMapping
     public ResponseEntity<List<Person>> getAllPersons()
     {
-        return personRepository.findAll();
+        return new ResponseEntity<>(personRepository.findAll(), HttpStatus.OK);
     }
 }
